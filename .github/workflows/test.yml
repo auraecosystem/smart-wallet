@@ -13,12 +13,12 @@ jobs:
     name: Run Forge Tests and Checks 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: recursive
 
       - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
           version: nightly
 
@@ -47,12 +47,12 @@ jobs:
       name: Run Coverage Reporting
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
           with:
             submodules: recursive
 
         - name: Install Foundry
-          uses: foundry-rs/foundry-toolchain@v1
+          uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
           with:
             version: nightly
 
@@ -73,7 +73,7 @@ jobs:
             lcov --remove ./lcov.info -o ./lcov-filtered.info 'test/*' 'script/*' 'src/utils/*' 
 
         - name: Submit coverage to Coveralls
-          uses: coverallsapp/github-action@master
+          uses: coverallsapp/github-action@09b709cf6a16e30b0808ba050c7a6e8a5ef13f8d # master
           with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
             path-to-lcov: ./lcov-filtered.info
@@ -86,6 +86,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Coveralls Finished
-      uses: coverallsapp/github-action@v2
+      uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2
       with:
         parallel-finished: true
